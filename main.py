@@ -1,5 +1,6 @@
 from cli import parse_args
 from modules.xss import generate_xss
+from exporter import export_payloads
 
 
 def main():
@@ -11,14 +12,7 @@ def main():
         print("Module not implemented yet.")
         return
 
-    # simple print for now (exporter comes later)
-    print("\n=== Generated Payloads ===")
-
-    for p in payloads:
-        print(f"\n[{p['type']}]")
-        print("Payload :", p["payload"])
-        print("Note    :", p["note"])
-        print("Defense :", p["defense_note"])
+    export_payloads(payloads, args.output)
 
 
 if __name__ == "__main__":
