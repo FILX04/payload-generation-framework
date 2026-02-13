@@ -2,7 +2,10 @@ from cli import parse_args
 from modules.xss import generate_xss
 from exporter import export_payloads
 from encoders import apply_encoding
+from modules.cmdi import generate_cmdi
 from modules.sqli import generate_sqli
+
+
 
 def main():
     args = parse_args()
@@ -13,8 +16,11 @@ def main():
     elif args.module == "sqli":
         payloads = generate_sqli(db=args.db)
 
+    elif args.module == "cmdi":
+        payloads = generate_cmdi(os_type=args.os)
+
     else:
-        print("Module not implemented yet.")
+        print("Invalid module")
         return
 
     payloads = apply_encoding(payloads, args.encode)
