@@ -5,7 +5,7 @@ from encoders import apply_encoding
 from modules.cmdi import generate_cmdi
 from modules.sqli import generate_sqli
 from obfuscator import apply_obfuscation
-
+from defense import apply_defense_analysis
 
 def main():
     args = parse_args()
@@ -27,6 +27,10 @@ def main():
 
     if args.obfuscate:
         payloads = apply_obfuscation(payloads)
+
+   
+    if args.defense:
+        payloads = apply_defense_analysis(payloads)
 
     export_payloads(payloads, args.output)
 
