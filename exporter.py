@@ -1,6 +1,8 @@
-import json
 import os
+import json
+from rich.console import Console
 
+console = Console()
 
 OUTPUT_DIR = "outputs"
 
@@ -12,17 +14,19 @@ def export_payloads(payloads, mode="cli"):
     # ---------------- CLI PRINT ----------------
     if mode == "cli":
 
-        print("\n=== Generated Payloads ===")
+        console.print("\n[bold underline cyan]=== Generated Payloads ===[/bold underline cyan]\n")
 
         for p in payloads:
 
-            print(f"\n[{p['type']}]")
-            print("Payload :", p["payload"])
-            print("Note    :", p["note"])
+            console.print(f"[bold yellow][{p['type']}][/bold yellow]")
+            console.print(f"[bold]Payload:[/bold] {p['payload']}")
+            console.print(f"[bold]Note   :[/bold] {p['note']}")
 
             if "waf_detection" in p:
-                print("WAF Detection :", p["waf_detection"])
-                print("Defense       :", p["defense_recommendation"])
+                console.print(f"[red]WAF Detection:[/red] {p['waf_detection']}")
+                console.print(f"[green]Defense       :[/green] {p['defense_recommendation']}")
+
+            console.print("[dim]" + "-" * 40 + "[/dim]")
 
     # ---------------- JSON EXPORT ----------------
     elif mode == "json":
@@ -32,7 +36,7 @@ def export_payloads(payloads, mode="cli"):
         with open(filepath, "w") as f:
             json.dump(payloads, f, indent=4)
 
-        print(f"[+] Saved JSON -> {filepath}")
+        console.print(f"[bold green][+] Saved JSON -> {filepath}[/bold green]")
 
     # ---------------- TXT EXPORT ----------------
     elif mode == "txt":
@@ -43,4 +47,7 @@ def export_payloads(payloads, mode="cli"):
             for p in payloads:
                 f.write(p["payload"] + "\n")
 
-        print(f"[+] Saved TXT -> {filepath}")
+        console.print(f"[bold green][+] Saved TXT -> {filepath}[/bold green]")
+
+    else:
+        console.print("[bold red]Invalid export mode[/bold red]")
