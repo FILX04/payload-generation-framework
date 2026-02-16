@@ -23,6 +23,12 @@ def parse_args():
     )
 
     parser.add_argument(
+       "--obfuscate",
+       action="store_true",
+       help="Generate obfuscated payload variants"
+    )
+
+    parser.add_argument(
         "--db",
         choices=["mysql", "postgresql", "mssql"],
         default="mysql",

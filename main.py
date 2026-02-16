@@ -4,7 +4,7 @@ from exporter import export_payloads
 from encoders import apply_encoding
 from modules.cmdi import generate_cmdi
 from modules.sqli import generate_sqli
-
+from obfuscator import apply_obfuscation
 
 
 def main():
@@ -24,6 +24,10 @@ def main():
         return
 
     payloads = apply_encoding(payloads, args.encode)
+
+    if args.obfuscate:
+        payloads = apply_obfuscation(payloads)
+
     export_payloads(payloads, args.output)
 
 
